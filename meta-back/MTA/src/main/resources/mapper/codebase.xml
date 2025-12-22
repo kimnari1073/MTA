@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.meta.dao.CodeMapper">
+    <select id ="selectCodeIdList" resultType="com.example.meta.dto.selectCodeIdListOutputDto">
+        SELECT DISTINCT CODE_GRP_KOR as CODE_ID
+        FROM CODE_BASE
+    </select>
+
+    <select id="selectCodeId" resultType="com.example.meta.dto.selectCodeOutputDto">
+        SELECT CODE_GRP_KOR AS CODE_ID, CODE, CODE_NAME
+        FROM CODE_BASE
+        WHERE CODE_GRP_KOR = #{CODE_ID}
+    </select>
+
+</mapper>
